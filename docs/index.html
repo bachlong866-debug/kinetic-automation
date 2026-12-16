@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Broken Link Checker, Site Health Checker &amp; RSS to JSON — Kinetic Automation</title>
+<meta name="description" content="Pay-per-result Apify Actors: bulk broken link and redirect checker (URL lists or sitemap.xml), site migration audit for canonical and noindex, SSL/DNS/security-header health checks, and RSS/Atom to JSON. No browser, no login, free for unreachable URLs.">
+<link rel="canonical" href="https://bachlong866-debug.github.io/kinetic-automation/">
+<meta property="og:title" content="Kinetic Automation — web utilities for SEO, QA and AI agents">
+<meta property="og:description" content="Four Apify Actors that check links, migrations, certificates and feeds. Pay only for results.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121821; --line:#1f2937; --text:#e6edf5; --muted:#93a4b8;
+    --accent:#4cc38a; --accent2:#5aa9ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  header.hero{padding:72px 0 40px;background:radial-gradient(900px 320px at 20% -10%,rgba(90,169,255,.18),transparent 70%)}
+  .eyebrow{color:var(--accent);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.12;margin:14px 0 16px;letter-spacing:-.02em}
+  .lede{color:var(--muted);font-size:19px;max-width:720px}
+  .cta{margin:26px 0 0;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:650;border:1px solid var(--line)}
+  .btn.primary{background:var(--accent);color:#06120c;border-color:var(--accent)}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:18px}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:15px}
+  .price{font-size:14px;color:var(--accent);font-weight:650}
+  ul.tick{list-style:none;padding:0;margin:0;font-size:14px;color:var(--muted)}
+  ul.tick li{position:relative;padding-left:20px;margin-bottom:6px}
+  ul.tick li:before{content:"→";position:absolute;left:0;color:var(--accent)}
+  pre{background:#0e141c;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:13.5px;line-height:1.55}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .tabs button{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
+  .tabs button[aria-selected="true"]{color:var(--text);border-color:var(--accent);background:rgba(76,195,138,.08)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;background:var(--panel)}
+  summary{cursor:pointer;font-weight:600}
+  footer{padding:34px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  .badge{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-right:6px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Kinetic Automation · Apify Actors</div>
+    <h1>Check every link, migration, certificate and feed — without a browser</h1>
+    <p class="lede">Five small pay-per-result utilities for developers, SEO teams and AI agents.
+      Plain HTTP and TLS, no logins, no cookies, private targets blocked. You pay only for the URLs
+      and domains that actually produced a result.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://apify.com/toned_composer_6a3/broken-link-checker">Start with the Broken Link Checker</a>
+      <a class="btn" href="#quickstart">See the code</a>
+      <a class="btn" href="https://apify.com/toned_composer_6a3">All Actors on Apify Store</a>
+    </div>
+    <p style="margin-top:22px">
+      <span class="badge">pay per result</span><span class="badge">no browser</span>
+      <span class="badge">SSRF protection</span><span class="badge">MCP-ready for AI agents</span>
+    </p>
+  </div>
+</header>
+
+<section id="actors">
+  <div class="wrap">
+    <h2>The five Actors</h2>
+    <p class="sub">Each one is a single-purpose tool with a documented output schema, so it can be scheduled,
+      chained or handed to an agent.</p>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Broken Link Checker</h3>
+        <p>Bulk status and redirect audit for up to 10,000 URLs. Paste a list or point it at a
+          <code>sitemap.xml</code> — sitemap indexes are expanded automatically.</p>
+        <ul class="tick">
+          <li>404 / 410 dead links, 5xx errors</li>
+          <li>Full 301/302/307/308 chain, loops, hop limit</li>
+          <li>HTTPS → HTTP downgrade detection</li>
+          <li>Unreachable URLs are not charged</li>
+        </ul>
+        <p class="price" style="margin-top:12px">$0.002 per URL</p>
+        <p><a href="https://apify.com/toned_composer_6a3/broken-link-checker">Open on Apify →</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Site Migration Checker</h3>
+        <p>Run it the day after a replatform and see which pages will lose SEO value: stale
+          canonicals, leftover noindex headers and unexpected redirects.</p>
+        <ul class="tick">
+          <li>Canonical presence, validity and match</li>
+          <li><code>noindex</code> from meta robots and <code>X-Robots-Tag</code></li>
+          <li>Machine-readable reasons for CI gates</li>
+          <li>Expected-canonical assertions per URL</li>
+        </ul>
+        <p class="price" style="margin-top:12px">$0.002 per URL</p>
+        <p><a href="https://apify.com/toned_composer_6a3/migration-release-check">Open on Apify →</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Site Health Checker</h3>
+        <p>One verdict per domain from HTTP status, redirects, TLS certificate, DNS records and
+          security headers — the five checks you normally run in four tools.</p>
+        <ul class="tick">
+          <li>Certificate issuer, expiry, days left, hostname match</li>
+          <li>A / AAAA / MX / NS records</li>
+          <li>HSTS, CSP, X-Content-Type-Options, X-Frame-Options</li>
+          <li>healthy / warn / critical / unknown</li>
+        </ul>
+        <p class="price" style="margin-top:12px">$0.003 per domain</p>
+        <p><a href="https://apify.com/toned_composer_6a3/site-health-checker">Open on Apify →</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Domain Expiry Monitor</h3>
+        <p>Registration and expiration data straight from RDAP — the WHOIS replacement — plus DNS and
+          certificate state. Built for agencies keeping a client domain watchlist.</p>
+        <ul class="tick">
+          <li>Registrar, registration date, expiry, days left</li>
+          <li>Registry status codes (hold, redemption, transfer lock)</li>
+          <li><code>not_registered</code> caught before DNS breaks</li>
+          <li>Never charged for timeouts or invalid input</li>
+        </ul>
+        <p class="price" style="margin-top:12px">$0.003 per domain</p>
+        <p><a href="https://apify.com/toned_composer_6a3/domain-expiry-monitor">Open on Apify →</a></p>
+      </article>
+
+      <article class="card">
+        <h3>RSS Feed Reader</h3>
+        <p>RSS 2.0, Atom 1.0 and JSON Feed into clean dataset rows, deduplicated between scheduled
+          runs so a digest only contains what is new.</p>
+        <ul class="tick">
+          <li>Normalised title, link, date, author, categories</li>
+          <li>Feed autodiscovery from a normal page URL</li>
+          <li>Per-feed seen state for incremental runs</li>
+          <li>Excellent fit for news and changelog monitoring</li>
+        </ul>
+        <p class="price" style="margin-top:12px">$0.001 per item</p>
+        <p><a href="https://apify.com/toned_composer_6a3/rss-atom-feed-reader">Open on Apify →</a></p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="quickstart">
+  <div class="wrap">
+    <h2>Quick start</h2>
+    <p class="sub">Any Apify token works. The synchronous endpoint returns the dataset directly.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="py">Python</button>
+      <button role="tab" aria-selected="false" data-tab="js">JavaScript</button>
+      <button role="tab" aria-selected="false" data-tab="curl">cURL</button>
+    </div>
+
+<pre id="tab-py"><code>pip install apify-client
+
+from apify_client import ApifyClient
+
+client = ApifyClient("&lt;YOUR_APIFY_TOKEN&gt;")
+
+run = client.actor("toned_composer_6a3/broken-link-checker").call(run_input={
+    "sitemapUrls": ["https://example.com/sitemap.xml"],
+    "maxUrls": 2000,
+})
+
+for row in client.dataset(run["defaultDatasetId"]).iterate_items():
+    if row["status"] != "ok":
+        print(row["statusCode"], row["url"], row["hops"])</code></pre>
+
+<pre id="tab-js" hidden><code>npm install apify-client
+
+import { ApifyClient } from 'apify-client';
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const run = await client.actor('toned_composer_6a3/site-health-checker').call({
+  domains: ['example.com', 'expired.badssl.com'],
+  checks: ['status', 'redirects', 'tls', 'dns', 'headers'],
+});
+
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+for (const row of items.filter((r) =&gt; r.verdict !== 'healthy')) {
+  console.log(row.verdict, row.input, row.reasons);
+}</code></pre>
+
+<pre id="tab-curl" hidden><code>curl -s "https://api.apify.com/v2/acts/toned_composer_6a3~broken-link-checker/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urls":["https://example.com","https://example.com/missing"],"timeoutSec":20}' \
+| jq -r '.[] | select(.status != "ok") | "\(.statusCode) \(.url)"'</code></pre>
+  </div>
+</section>
+
+<section id="workflows">
+  <div class="wrap">
+    <h2>Where people plug them in</h2>
+    <table>
+      <thead><tr><th>Problem</th><th>Actor</th><th>Typical schedule</th></tr></thead>
+      <tbody>
+        <tr><td>Dead links after a content release</td><td>Broken Link Checker (sitemap mode)</td><td>nightly, alert on failures</td></tr>
+        <tr><td>Domain or CMS migration QA</td><td>Site Migration Checker</td><td>once per deploy, blocks release on <code>fail</code></td></tr>
+        <tr><td>Client domain watchlist, certificate expiry</td><td>Site Health Checker</td><td>daily, alert when <code>daysLeft &lt; 21</code></td></tr>
+        <tr><td>Client domain renewal watchlist</td><td>Domain Expiry Monitor (RDAP)</td><td>daily, alert at 30 days</td></tr>
+        <tr><td>Competitor or changelog monitoring</td><td>RSS Feed Reader</td><td>hourly with dedupe</td></tr>
+        <tr><td>Agent tool-calling</td><td>all five via Apify MCP server</td><td>on demand</td></tr>
+      </tbody>
+    </table>
+    <p class="sub" style="margin-top:18px">Ready-made examples:
+      <a href="https://github.com/bachlong866-debug/kinetic-automation/tree/main/examples/python">Python</a> ·
+      <a href="https://github.com/bachlong866-debug/kinetic-automation/tree/main/examples/node">JavaScript</a> ·
+      <a href="https://github.com/bachlong866-debug/kinetic-automation/tree/main/examples/curl">cURL</a> ·
+      <a href="https://github.com/bachlong866-debug/kinetic-automation/tree/main/examples/github-actions">GitHub Actions</a> ·
+      <a href="https://github.com/bachlong866-debug/kinetic-automation/tree/main/examples/n8n">n8n</a>.
+    </p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <details><summary>Do these Actors use a headless browser?</summary>
+      <p>No. Every check is a plain HTTP request or a raw TLS handshake, which is why runs are fast,
+        cheap and do not trip bot protection on ordinary pages.</p></details>
+    <details><summary>What happens to URLs that cannot be reached?</summary>
+      <p>They are written to the dataset with <code>status: "unknown"</code> or an error code and are
+        not charged. Private, loopback and link-local addresses are blocked by design.</p></details>
+    <details><summary>Can I use them from an AI agent?</summary>
+      <p>Yes — connect the Apify MCP server and the Actors become tools an agent can call. Outputs
+        are flat JSON with stable field names, so no post-processing is required.</p></details>
+    <details><summary>Is there a free tier?</summary>
+      <p>Apify's own free plan covers platform usage. The Actors charge per result, and any result
+        that could not be produced — timeout, DNS failure, blocked target — is free.</p></details>
+    <details><summary>Do you offer custom checks?</summary>
+      <p>If you need an extra header, a different verdict rule or a private deployment, open an issue
+        in the repository and describe the input and expected output.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Kinetic Automation — small, dependable web utilities. Documentation in this site and the
+      example code are MIT licensed; the Actors run on Apify infrastructure.</p>
+    <p><a href="https://apify.com/toned_composer_6a3">Apify Store profile</a> ·
+       <a href="https://github.com/bachlong866-debug/kinetic-automation">GitHub repository</a></p>
+  </div>
+</footer>
+
+<script>
+const tabs = document.querySelectorAll('.tabs button');
+tabs.forEach((btn) => btn.addEventListener('click', () => {
+  tabs.forEach((b) => {
+    b.setAttribute('aria-selected', String(b === btn));
+    document.getElementById('tab-' + b.dataset.tab).hidden = b !== btn;
+  });
+}));
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Kinetic Automation Apify Actors",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Broken Link Checker",
+      "applicationCategory":"DeveloperApplication","operatingSystem":"Cloud",
+      "description":"Bulk broken link and redirect checker for up to 10,000 URLs, with sitemap input.",
+      "url":"https://apify.com/toned_composer_6a3/broken-link-checker",
+      "offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}},
+    {"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Site Migration Checker",
+      "applicationCategory":"DeveloperApplication","operatingSystem":"Cloud",
+      "description":"Canonical, noindex and redirect audit for site migrations.",
+      "url":"https://apify.com/toned_composer_6a3/migration-release-check",
+      "offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}},
+    {"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Site Health Checker",
+      "applicationCategory":"DeveloperApplication","operatingSystem":"Cloud",
+      "description":"SSL, DNS and security header health checks with a verdict per domain.",
+      "url":"https://apify.com/toned_composer_6a3/site-health-checker",
+      "offers":{"@type":"Offer","price":"0.003","priceCurrency":"USD"}}},
+    {"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Domain Expiry Monitor",
+      "applicationCategory":"DeveloperApplication","operatingSystem":"Cloud",
+      "description":"Domain expiration monitoring via RDAP with DNS and TLS checks.",
+      "url":"https://apify.com/toned_composer_6a3/domain-expiry-monitor",
+      "offers":{"@type":"Offer","price":"0.003","priceCurrency":"USD"}}},
+    {"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"RSS Feed Reader",
+      "applicationCategory":"DeveloperApplication","operatingSystem":"Cloud",
+      "description":"RSS, Atom and JSON Feed to clean JSON with dedupe between runs.",
+      "url":"https://apify.com/toned_composer_6a3/rss-atom-feed-reader",
+      "offers":{"@type":"Offer","price":"0.001","priceCurrency":"USD"}}}
+  ]
+}
+</script>
+</body>
+</html>
