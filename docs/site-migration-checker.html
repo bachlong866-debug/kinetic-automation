@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site Migration Checker — canonical, noindex &amp; redirects — Kinetic Automation</title>
+<meta name="description" content="Apify Actor: `toned_composer_6a3/migration-release-check` Store page: https://apify.com/toned_composer_6a3/migration-release-check">
+<link rel="canonical" href="https://bachlong866-debug.github.io/kinetic-automation/site-migration-checker.html">
+<meta property="og:title" content="Site Migration Checker — canonical, noindex &amp; redirects">
+<meta property="og:description" content="Apify Actor: `toned_composer_6a3/migration-release-check` Store page: https://apify.com/toned_composer_6a3/migration-release-check">
+<meta property="og:type" content="website">
+<meta property="og:video" content="https://bachlong866-debug.github.io/kinetic-automation/video/migration-release-check.mp4">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Site Migration Checker \u2014 canonical, noindex & redirects", "url": "https://bachlong866-debug.github.io/kinetic-automation/site-migration-checker.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cloud (Apify)", "description": "Apify Actor: `toned_composer_6a3/migration-release-check` Store page: https://apify.com/toned_composer_6a3/migration-release-check", "author": {"@type": "Organization", "name": "Kinetic Automation"}, "offers": {"@type": "Offer", "price": "0.002", "priceCurrency": "USD", "description": "Pay per result"}}</script>
+<style>
+  :root{--bg:#0b0f14;--panel:#121821;--line:#1f2937;--text:#e6edf5;--muted:#93a4b8;--accent:#4cc38a;--accent2:#5aa9ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
+  header{padding:52px 0 18px;border-bottom:1px solid var(--line)}
+  .eyebrow{color:var(--accent);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:12px 0 10px;letter-spacing:-.02em}
+  h2{font-size:24px;margin:38px 0 10px;letter-spacing:-.01em}
+  h3{font-size:19px;margin:26px 0 8px}
+  p,li{color:#d7e2ee}
+  pre{background:#0e141c;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:13.5px;line-height:1.55}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+  :not(pre)>code{background:#121821;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  video{width:100%;border:1px solid var(--line);border-radius:14px;background:#000;margin:18px 0 6px}
+  .cta{margin:44px 0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  .cta h2{margin:0 0 8px;font-size:20px}
+  .btn{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#06120c;font-weight:650}
+  footer{padding:30px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+  nav.crumbs{font-size:14px;color:var(--muted);padding-top:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Kinetic Automation · Apify Actor</div>
+    <h1>Site Migration Checker — canonical, noindex &amp; redirects</h1>
+  </div>
+</header>
+<article>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/kinetic-automation/">All Actors</a> · <a href="https://apify.com/toned_composer_6a3">Apify Store</a></nav>
+    <p>Apify Actor: <code>toned_composer_6a3/migration-release-check</code>
+Store page: https://apify.com/toned_composer_6a3/migration-release-check</p>
+<video width="100%" controls playsinline preload="none" width="100%" poster="video/migration-release-check.jpg"><source src="video/migration-release-check.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+<p><em>25-second run on real data. No sound needed to follow it.</em></p>
+<p>Built for the day after a replatform: it answers one question per URL — <em>will this page keep its
+SEO value on the new site?</em></p>
+<h2 id="input">Input</h2>
+<pre><code class="language-json">{
+  &quot;checks&quot;: [
+    { &quot;sourceUrl&quot;: &quot;https://old.example.com/pricing&quot; },
+    { &quot;sourceUrl&quot;: &quot;https://old.example.com/blog/post&quot;, &quot;expectedCanonical&quot;: &quot;https://new.example.com/blog/post&quot; }
+  ],
+  &quot;timeoutSec&quot;: 20
+}
+</code></pre>
+<p><code>expectedCanonical</code> is optional. When present, the row reports whether the page points at it.</p>
+<h2 id="output">Output</h2>
+<pre><code class="language-json">{
+  &quot;id&quot;: null,
+  &quot;sourceUrl&quot;: &quot;https://old.example.com/pricing&quot;,
+  &quot;finalUrl&quot;: &quot;https://new.example.com/pricing&quot;,
+  &quot;statusCode&quot;: 200,
+  &quot;verdict&quot;: &quot;pass&quot;,
+  &quot;reasons&quot;: [],
+  &quot;info&quot;: [],
+  &quot;canonical&quot;: &quot;https://new.example.com/pricing&quot;,
+  &quot;indexable&quot;: true,
+  &quot;hops&quot;: [
+    {&quot;url&quot;: &quot;https://old.example.com/pricing&quot;, &quot;status&quot;: 301},
+    {&quot;url&quot;: &quot;https://new.example.com/pricing&quot;, &quot;status&quot;: 200}
+  ],
+  &quot;durationMs&quot;: 136,
+  &quot;index&quot;: 0
+}
+</code></pre>
+<p><code>verdict</code> is <code>pass</code>, <code>fail</code> or <code>unknown</code> (blocked, timeout, network error). <code>canonical</code> and
+<code>indexable</code> are present only when the body was fetched and is HTML.</p>
+<p><code>reasons</code> carries machine-readable codes: <code>canonical_missing</code>, <code>canonical_mismatch</code>,
+<code>invalid_canonical</code>, <code>http_404</code>, <code>redirect_loop</code>, <code>too_many_redirects</code>, <code>final_url_mismatch</code>,
+<code>expected_indexable_but_noindex</code>, <code>expected_noindex_but_indexable</code>. <code>info</code> carries neutral notes
+such as <code>noindex</code> or <code>bot_specific_noindex</code> — informational, not a failure.</p>
+<p>A page counts as failed when the final status is not 2xx, when <code>noindex</code> survives on a page that
+should be indexed, or when the canonical is missing, malformed or points away from the final URL.</p>
+<h2 id="fail-conditions">Fail conditions</h2>
+<ul>
+<li>final status not 2xx</li>
+<li><code>noindex</code> present on a page that should be indexed</li>
+<li>canonical missing, or pointing somewhere other than the final URL</li>
+<li>unexpected redirect (final URL differs from the source and you did not ask for a redirect)</li>
+</ul>
+<h2 id="ci-usage">CI usage</h2>
+<p>Run it after deploy and fail the pipeline when any row has <code>verdict: "fail"</code>:</p>
+<pre><code class="language-bash">python examples/python/migration_gate.py --input migration.json
+</code></pre>
+<h2 id="pricing">Pricing</h2>
+<p>$0.002 per URL checked; blocked or unresolvable inputs are free.</p>
+    <div class="cta">
+      <h2>Run it on your own URLs</h2>
+      <p>Pay per result; blocked or unreachable targets are free. Same input schema via UI, API, or an AI agent over MCP.</p>
+      <a class="btn" href="https://apify.com/toned_composer_6a3/migration-release-check">Open Site Migration Checker on Apify</a>
+    </div>
+  </div>
+</article>
+<footer>
+  <div class="wrap">© Kinetic Automation · <a href="/kinetic-automation/">All Actors</a> · <a href="https://apify.com/toned_composer_6a3">Apify Store</a></div>
+</footer>
+</body>
+</html>

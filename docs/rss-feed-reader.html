@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSS Feed Reader &amp; RSS to JSON — Kinetic Automation</title>
+<meta name="description" content="Apify Actor: `toned_composer_6a3/rss-atom-feed-reader` Store page: https://apify.com/toned_composer_6a3/rss-atom-feed-reader">
+<link rel="canonical" href="https://bachlong866-debug.github.io/kinetic-automation/rss-feed-reader.html">
+<meta property="og:title" content="RSS Feed Reader &amp; RSS to JSON">
+<meta property="og:description" content="Apify Actor: `toned_composer_6a3/rss-atom-feed-reader` Store page: https://apify.com/toned_composer_6a3/rss-atom-feed-reader">
+<meta property="og:type" content="website">
+<meta property="og:video" content="https://bachlong866-debug.github.io/kinetic-automation/video/rss-atom-feed-reader.mp4">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RSS Feed Reader & RSS to JSON", "url": "https://bachlong866-debug.github.io/kinetic-automation/rss-feed-reader.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cloud (Apify)", "description": "Apify Actor: `toned_composer_6a3/rss-atom-feed-reader` Store page: https://apify.com/toned_composer_6a3/rss-atom-feed-reader", "author": {"@type": "Organization", "name": "Kinetic Automation"}, "offers": {"@type": "Offer", "price": "0.002", "priceCurrency": "USD", "description": "Pay per result"}}</script>
+<style>
+  :root{--bg:#0b0f14;--panel:#121821;--line:#1f2937;--text:#e6edf5;--muted:#93a4b8;--accent:#4cc38a;--accent2:#5aa9ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
+  header{padding:52px 0 18px;border-bottom:1px solid var(--line)}
+  .eyebrow{color:var(--accent);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:12px 0 10px;letter-spacing:-.02em}
+  h2{font-size:24px;margin:38px 0 10px;letter-spacing:-.01em}
+  h3{font-size:19px;margin:26px 0 8px}
+  p,li{color:#d7e2ee}
+  pre{background:#0e141c;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:13.5px;line-height:1.55}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+  :not(pre)>code{background:#121821;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  video{width:100%;border:1px solid var(--line);border-radius:14px;background:#000;margin:18px 0 6px}
+  .cta{margin:44px 0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  .cta h2{margin:0 0 8px;font-size:20px}
+  .btn{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#06120c;font-weight:650}
+  footer{padding:30px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+  nav.crumbs{font-size:14px;color:var(--muted);padding-top:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Kinetic Automation · Apify Actor</div>
+    <h1>RSS Feed Reader &amp; RSS to JSON</h1>
+  </div>
+</header>
+<article>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/kinetic-automation/">All Actors</a> · <a href="https://apify.com/toned_composer_6a3">Apify Store</a></nav>
+    <p>Apify Actor: <code>toned_composer_6a3/rss-atom-feed-reader</code>
+Store page: https://apify.com/toned_composer_6a3/rss-atom-feed-reader</p>
+<video width="100%" controls playsinline preload="none" width="100%" poster="video/rss-atom-feed-reader.jpg"><source src="video/rss-atom-feed-reader.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+<p><em>25-second run on real data. No sound needed to follow it.</em></p>
+<p>Reads RSS 2.0, Atom 1.0 and JSON Feed 1.1 and writes one dataset row per entry. Remembers what it
+already returned, so a scheduled run only gives you new items.</p>
+<h2 id="input">Input</h2>
+<pre><code class="language-json">{
+  &quot;feedUrls&quot;: [&quot;https://github.blog/feed/&quot;, &quot;https://hnrss.org/frontpage&quot;],
+  &quot;maxItemsPerFeed&quot;: 50,
+  &quot;onlyNewSinceLastRun&quot;: true
+}
+</code></pre>
+<p>If you pass a normal web page URL, the Actor follows <code>&lt;link rel="alternate" type="application/rss+xml"&gt;</code>
+autodiscovery once.</p>
+<h2 id="output">Output</h2>
+<pre><code class="language-json">{
+  &quot;feedUrl&quot;: &quot;https://github.blog/feed/&quot;,
+  &quot;title&quot;: &quot;GitHub availability report: November 2026&quot;,
+  &quot;link&quot;: &quot;https://github.blog/news-insights/company-news/github-availability-report-november-2026/&quot;,
+  &quot;publishedAt&quot;: &quot;2026-12-15T16:00:00.000Z&quot;,
+  &quot;author&quot;: &quot;GitHub Staff&quot;,
+  &quot;categories&quot;: [&quot;news-insights&quot;],
+  &quot;id&quot;: &quot;https://github.blog/?p=123456&quot;,
+  &quot;feedTitle&quot;: &quot;GitHub Blog&quot;,
+  &quot;feedType&quot;: &quot;rss2&quot;,
+  &quot;source&quot;: &quot;https://github.blog/feed/&quot;,
+  &quot;isNew&quot;: true,
+  &quot;fetchedAt&quot;: &quot;2026-12-16T07:22:04.120Z&quot;,
+  &quot;charged&quot;: true,
+  &quot;summary&quot;: &quot;Plain-text summary of the entry...&quot;
+}
+</code></pre>
+<h2 id="dedupe-state">Dedupe state</h2>
+<p>Seen GUIDs are stored per feed in the run's key-value store. With <code>onlyNewSinceLastRun: true</code>
+you must keep the same store between runs — either use a named store or run on a schedule from
+the same Actor task.</p>
+<h2 id="typical-pipelines">Typical pipelines</h2>
+<ul>
+<li>competitor news monitoring → digest email or Slack</li>
+<li>changelog aggregation for developer docs</li>
+<li>podcast/YouTube feed → transcript pipeline</li>
+<li>any feed → vector store for RAG</li>
+</ul>
+<h2 id="pricing">Pricing</h2>
+<p>$0.001 per item written. Empty feeds and feeds that fail to parse cost nothing.</p>
+    <div class="cta">
+      <h2>Run it on your own URLs</h2>
+      <p>Pay per result; blocked or unreachable targets are free. Same input schema via UI, API, or an AI agent over MCP.</p>
+      <a class="btn" href="https://apify.com/toned_composer_6a3/rss-atom-feed-reader">Open RSS Feed Reader &amp; RSS to JSON on Apify</a>
+    </div>
+  </div>
+</article>
+<footer>
+  <div class="wrap">© Kinetic Automation · <a href="/kinetic-automation/">All Actors</a> · <a href="https://apify.com/toned_composer_6a3">Apify Store</a></div>
+</footer>
+</body>
+</html>

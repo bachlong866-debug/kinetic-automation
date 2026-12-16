@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domain Expiry Monitor — RDAP, DNS &amp; TLS — Kinetic Automation</title>
+<meta name="description" content="Keeps a watchlist of client domains from quietly lapsing. Registration data comes from RDAP, the IETF successor to port-43 WHOIS: HTTP/JSON, no captcha, no">
+<link rel="canonical" href="https://bachlong866-debug.github.io/kinetic-automation/domain-expiry-monitor.html">
+<meta property="og:title" content="Domain Expiry Monitor — RDAP, DNS &amp; TLS">
+<meta property="og:description" content="Keeps a watchlist of client domains from quietly lapsing. Registration data comes from RDAP, the IETF successor to port-43 WHOIS: HTTP/JSON, no captcha, no scraping.">
+<meta property="og:type" content="website">
+<meta property="og:video" content="https://bachlong866-debug.github.io/kinetic-automation/video/domain-expiry-monitor.mp4">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Domain Expiry Monitor \u2014 RDAP, DNS & TLS", "url": "https://bachlong866-debug.github.io/kinetic-automation/domain-expiry-monitor.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cloud (Apify)", "description": "Keeps a watchlist of client domains from quietly lapsing. Registration data comes from RDAP, the IETF successor to port-43 WHOIS: HTTP/JSON, no captcha, no scraping.", "author": {"@type": "Organization", "name": "Kinetic Automation"}, "offers": {"@type": "Offer", "price": "0.002", "priceCurrency": "USD", "description": "Pay per result"}}</script>
+<style>
+  :root{--bg:#0b0f14;--panel:#121821;--line:#1f2937;--text:#e6edf5;--muted:#93a4b8;--accent:#4cc38a;--accent2:#5aa9ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
+  header{padding:52px 0 18px;border-bottom:1px solid var(--line)}
+  .eyebrow{color:var(--accent);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:12px 0 10px;letter-spacing:-.02em}
+  h2{font-size:24px;margin:38px 0 10px;letter-spacing:-.01em}
+  h3{font-size:19px;margin:26px 0 8px}
+  p,li{color:#d7e2ee}
+  pre{background:#0e141c;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:13.5px;line-height:1.55}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+  :not(pre)>code{background:#121821;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  video{width:100%;border:1px solid var(--line);border-radius:14px;background:#000;margin:18px 0 6px}
+  .cta{margin:44px 0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  .cta h2{margin:0 0 8px;font-size:20px}
+  .btn{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#06120c;font-weight:650}
+  footer{padding:30px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+  nav.crumbs{font-size:14px;color:var(--muted);padding-top:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Kinetic Automation · Apify Actor</div>
+    <h1>Domain Expiry Monitor — RDAP, DNS &amp; TLS</h1>
+  </div>
+</header>
+<article>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/kinetic-automation/">All Actors</a> · <a href="https://apify.com/toned_composer_6a3">Apify Store</a></nav>
+    <p>Keeps a watchlist of client domains from quietly lapsing. Registration data comes from RDAP,
+the IETF successor to port-43 WHOIS: HTTP/JSON, no captcha, no scraping.</p>
+<video width="100%" controls playsinline preload="none" width="100%" poster="video/domain-expiry-monitor.jpg"><source src="video/domain-expiry-monitor.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+<p><em>25-second run on real data. No sound needed to follow it.</em></p>
+<ul>
+<li>Actor: <a href="https://apify.com/toned_composer_6a3/domain-expiry-monitor">https://apify.com/toned_composer_6a3/domain-expiry-monitor</a></li>
+<li>Price: <strong>$0.003 per domain with a verdict</strong>; <code>unknown</code> results are free.</li>
+</ul>
+<h2 id="input">Input</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>domains</code></td>
+<td>array of strings</td>
+<td>required</td>
+<td>Up to 500. Bare domains, URLs or <code>user@host/path</code> are normalised to the registrable host. IP literals are rejected.</td>
+</tr>
+<tr>
+<td><code>checks</code></td>
+<td>array of strings</td>
+<td><code>["rdap","dns","tls"]</code></td>
+<td><code>rdap</code> = registrar, dates, registry status, nameservers. <code>dns</code> = A/AAAA/MX/NS. <code>tls</code> = certificate issuer, validity, hostname match.</td>
+</tr>
+<tr>
+<td><code>warnDays</code></td>
+<td>integer</td>
+<td><code>30</code></td>
+<td>Domains expiring within this window become <code>warn</code>.</td>
+</tr>
+<tr>
+<td><code>timeoutSec</code></td>
+<td>integer</td>
+<td><code>20</code></td>
+<td>Per-domain budget across all enabled checks (max 60).</td>
+</tr>
+<tr>
+<td><code>maxDomains</code></td>
+<td>integer</td>
+<td><code>200</code></td>
+<td>Process the first N entries (hard cap 500).</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{
+  &quot;domains&quot;: [&quot;example.com&quot;, &quot;github.com&quot;, &quot;https://shop.example.org&quot;],
+  &quot;checks&quot;: [&quot;rdap&quot;, &quot;dns&quot;, &quot;tls&quot;],
+  &quot;warnDays&quot;: 30
+}
+</code></pre>
+<h2 id="output">Output</h2>
+<pre><code class="language-json">{
+  &quot;input&quot;: &quot;github.com&quot;,
+  &quot;domain&quot;: &quot;github.com&quot;,
+  &quot;registrar&quot;: &quot;MarkMonitor Inc.&quot;,
+  &quot;registeredAt&quot;: &quot;2007-10-09T18:20:50.000Z&quot;,
+  &quot;expiresAt&quot;: &quot;2028-10-09T18:20:50.000Z&quot;,
+  &quot;daysLeft&quot;: 663,
+  &quot;registryStatus&quot;: [&quot;clientDeleteProhibited&quot;, &quot;clientTransferProhibited&quot;],
+  &quot;nameservers&quot;: [&quot;DNS1.P08.NSONE.NET&quot;],
+  &quot;dns&quot;: {&quot;a&quot;: [&quot;140.82.112.3&quot;], &quot;mx&quot;: [&quot;10 aspmx.l.google.com&quot;], &quot;ns&quot;: [&quot;dns1.p08.nsone.net&quot;]},
+  &quot;tls&quot;: {&quot;issuer&quot;: &quot;DigiCert Inc&quot;, &quot;daysLeft&quot;: 187, &quot;protocol&quot;: &quot;TLSv1.3&quot;, &quot;hostnameMatch&quot;: true},
+  &quot;verdict&quot;: &quot;healthy&quot;,
+  &quot;reasons&quot;: [],
+  &quot;chargeable&quot;: true,
+  &quot;checkedAt&quot;: &quot;2026-12-16T07:40:12.004Z&quot;
+}
+</code></pre>
+<h2 id="verdict-rules">Verdict rules</h2>
+<table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Reasons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>critical</code></td>
+<td><code>domain_expired</code>, <code>expires_within_7_days</code>, <code>registry_hold</code>, <code>not_registered</code>, <code>tls_expired</code>, <code>tls_hostname_mismatch</code>, <code>tls_self_signed</code></td>
+</tr>
+<tr>
+<td><code>warn</code></td>
+<td><code>expires_soon</code> (within <code>warnDays</code>), <code>expiry_unknown</code>, <code>no_a_record</code>, <code>no_https</code>, <code>tls_expiring_soon</code></td>
+</tr>
+<tr>
+<td><code>healthy</code></td>
+<td>registered, expiry beyond <code>warnDays</code>, certificate valid</td>
+</tr>
+<tr>
+<td><code>unknown</code></td>
+<td><code>invalid_domain</code>, <code>ip_not_supported</code>, <code>ssrf_blocked</code>, <code>rdap_unavailable</code>, <code>rdap_rate_limited</code>, <code>timeout</code>, <code>network_error</code></td>
+</tr>
+</tbody>
+</table>
+<p>Only <code>healthy</code>, <code>warn</code> and <code>critical</code> rows are charged.</p>
+<h2 id="scheduling">Scheduling</h2>
+<p>Run daily at 06:00 with your client list. Alert when:</p>
+<ul>
+<li><code>verdict == "critical"</code> and <code>daysLeft &lt; 7</code> — renew immediately;</li>
+<li><code>verdict == "warn"</code> for two consecutive runs — put it in the client report;</li>
+<li><code>reasons</code> contains <code>registry_hold</code> — the registrar needs a transfer auth code or a payment.</li>
+</ul>
+<p>Since <code>not_registered</code> is reported as <code>critical</code>, the same schedule also catches nameservers that
+were pointed at a domain which has already dropped.</p>
+    <div class="cta">
+      <h2>Run it on your own URLs</h2>
+      <p>Pay per result; blocked or unreachable targets are free. Same input schema via UI, API, or an AI agent over MCP.</p>
+      <a class="btn" href="https://apify.com/toned_composer_6a3/domain-expiry-monitor">Open Domain Expiry Monitor on Apify</a>
+    </div>
+  </div>
+</article>
+<footer>
+  <div class="wrap">© Kinetic Automation · <a href="/kinetic-automation/">All Actors</a> · <a href="https://apify.com/toned_composer_6a3">Apify Store</a></div>
+</footer>
+</body>
+</html>
