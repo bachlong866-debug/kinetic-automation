@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/broken-link-checker.html</loc></url>
-  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/domain-expiry-monitor.html</loc></url>
-  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/keywords.html</loc></url>
-  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/rss-feed-reader.html</loc></url>
-  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/site-health-checker.html</loc></url>
-  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/site-migration-checker.html</loc></url>
-  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/blog/migration-audit.html</loc></url>
-  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/</loc></url>
+  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/broken-link-checker.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq></url>
+  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/domain-expiry-monitor.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq></url>
+  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/keywords.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq></url>
+  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/rss-feed-reader.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq></url>
+  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/site-health-checker.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq></url>
+  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/site-migration-checker.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq></url>
+  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/blog/migration-audit.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq></url>
+  <url><loc>https://bachlong866-debug.github.io/kinetic-automation/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq></url>
 </urlset>
