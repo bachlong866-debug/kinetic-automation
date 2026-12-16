@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to audit a site migration for redirect, canonical, and noindex regressions — Kinetic Automation</title>
+<meta name="description" content="Four invariants for a clean site migration, plus a comparison of curl, Python, crawlers and the Apify migration audit Actor — with the failure mode each approach hides.">
+<link rel="canonical" href="https://bachlong866-debug.github.io/kinetic-automation/blog/migration-audit.html">
+<meta property="og:title" content="How to audit a site migration for redirect, canonical, and noindex regressions">
+<meta property="og:description" content="Redirect, canonical and noindex regressions: how to find them before Google does.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to audit a site migration for redirect, canonical, and noindex regressions", "url": "https://bachlong866-debug.github.io/kinetic-automation/blog/migration-audit.html", "author": {"@type": "Organization", "name": "Kinetic Automation"}, "publisher": {"@type": "Organization", "name": "Kinetic Automation"}, "about": ["site migration", "SEO redirects", "canonical URLs", "broken link checking"]}</script>
+<style>
+  :root{--bg:#0b0f14;--panel:#121821;--line:#1f2937;--text:#e6edf5;--muted:#93a4b8;--accent:#4cc38a;--accent2:#5aa9ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:780px;margin:0 auto;padding:0 22px}
+  header{padding:56px 0 18px;border-bottom:1px solid var(--line)}
+  .eyebrow{color:var(--accent);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:12px 0 10px;letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px}
+  article{padding:34px 0 10px}
+  h2{font-size:24px;margin:38px 0 10px;letter-spacing:-.01em}
+  h3{font-size:19px;margin:26px 0 8px}
+  p,li{color:#d7e2ee}
+  pre{background:#0e141c;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:13.5px;line-height:1.55}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+  :not(pre)>code{background:#121821;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .cta{margin:44px 0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  .cta h2{margin:0 0 8px;font-size:20px}
+  .btn{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#06120c;font-weight:650}
+  footer{padding:30px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Kinetic Automation · Engineering notes</div>
+    <h1>How to audit a site migration for redirect, canonical, and noindex regressions</h1>
+    <p class="meta">Field notes on crawling, redirect chains and pay-per-result automation.</p>
+  </div>
+</header>
+<article>
+  <div class="wrap">
+    <p>A migration is not finished when the new site renders. It is finished when every old URL still resolves to the right new URL, every new URL declares itself canonical, and nothing important picked up a <code>noindex</code> somewhere between the origin and the CDN.</p>
+<p>Most post-migration damage is mechanical: a redirect that lands on a 404, a canonical still pointing at the old hostname, an <code>X-Robots-Tag: noindex</code> copied over from staging. All three are findable without a crawler licence. What follows is a comparison of the practical ways to do it, with the commands and the failure modes each one hides.</p>
+<h2 id="the-four-invariants">The four invariants</h2>
+<p>For each migrated URL:</p>
+<ol>
+<li>The final status after redirects is 2xx.</li>
+<li>The final URL is the one you mapped it to — not a near-miss with a trailing slash, a case change, or a locale prefix.</li>
+<li>The canonical resolves to that final URL, and is absolute after resolution.</li>
+<li><code>noindex</code> is absent, from both <code>&lt;meta name="robots"&gt;</code> and the <code>X-Robots-Tag</code> header, on pages that must be indexed.</li>
+</ol>
+<p>Plus two chain-level checks: no <code>https → http</code> downgrade, and no loop or chain longer than you intended.</p>
+<h2 id="approach-1-curl">Approach 1: curl</h2>
+<p>One URL, one line:</p>
+<pre><code class="language-bash">curl -sS -o /dev/null --max-redirs 10 \
+  -w '%{http_code} %{num_redirects} %{url_effective}\n' \
+  https://old.example.com/pricing
+</code></pre>
+<p><code>%{url_effective}</code> is where you actually landed and <code>%{num_redirects}</code> is the chain length, so you get both without parsing anything. To see the hops and the headers:</p>
+<pre><code class="language-bash">curl -sS -D - -o /dev/null -L --max-redirs 10 https://old.example.com/pricing \
+  | grep -iE '^(HTTP/|location:|x-robots-tag:)'
+</code></pre>
+<p>Two traps. First, <code>curl -I</code> sends HEAD, and plenty of origins answer HEAD with a 405 or a different <code>Location</code> than GET — a HEAD-based audit can pass a chain that browsers and crawlers fail. Use GET and bin the body. Second, <code>grep</code>ping HTML for <code>&lt;link rel="canonical"&gt;</code> breaks on attribute order, single quotes, and newlines inside the tag.</p>
+<p>curl is right for ten-URL CI smoke tests and reproducing one line of a report; it has no batching, HTML parsing, or state.</p>
+<h2 id="approach-2-python">Approach 2: Python</h2>
+<p><code>httpx</code> (or <code>requests</code>) follows redirects by default and keeps the hops in <code>r.history</code>, which is all the crawler you need for a few thousand URLs:</p>
+<pre><code class="language-python">import re
+from urllib.parse import urljoin, urlsplit, urlunparse
+import httpx
+
+def norm(u: str) -&gt; str:
+    p = urlsplit(u)
+    host = p.netloc.lower()
+    if p.scheme == &quot;http&quot; and host.endswith(&quot;:80&quot;):  host = host[:-3]
+    if p.scheme == &quot;https&quot; and host.endswith(&quot;:443&quot;): host = host[:-4]
+    return urlunparse((p.scheme.lower(), host, p.path or &quot;/&quot;, &quot;&quot;, p.query, &quot;&quot;))
+
+CANON = re.compile(r'&lt;link[^&gt;]+rel=[&quot;\']?canonical[&quot;\']?[^&gt;]*&gt;', re.I)
+HREF  = re.compile(r'href=[&quot;\']([^&quot;\']+)[&quot;\']', re.I)
+
+def robots_tokens(html: str) -&gt; set[str]:
+    out = set()
+    for tag in re.findall(r&quot;&lt;meta[^&gt;]+&gt;&quot;, html, re.I):
+        if re.search(r'name=[&quot;\']?(robots|googlebot)[&quot;\']?', tag, re.I):
+            c = re.search(r'content=[&quot;\']([^&quot;\']*)[&quot;\']', tag, re.I)
+            if c:
+                out |= {t.strip().lower() for t in c.group(1).split(&quot;,&quot;)}
+    return out
+
+def audit(client, source, expected=None):
+    r = client.get(source)
+    html = r.text if &quot;html&quot; in r.headers.get(&quot;content-type&quot;, &quot;&quot;) else &quot;&quot;
+    reasons = []
+    if not (200 &lt;= r.status_code &lt; 300):
+        reasons.append(f&quot;http_{r.status_code}&quot;)
+    m = CANON.search(html)
+    canon = None
+    if m:
+        h = HREF.search(m.group(0))
+        if h:
+            canon = urljoin(str(r.url), h.group(1))   # relative hrefs are legal
+    if canon is None:
+        reasons.append(&quot;canonical_missing&quot;)
+    elif norm(canon) != norm(str(r.url)):
+        reasons.append(&quot;canonical_mismatch&quot;)
+    if robots_tokens(html) &amp; {&quot;noindex&quot;, &quot;none&quot;}:
+        reasons.append(&quot;noindex&quot;)
+    for hop in (*r.history, r):                        # headers on every response
+        if &quot;noindex&quot; in hop.headers.get(&quot;x-robots-tag&quot;, &quot;&quot;).lower():
+            reasons.append(&quot;noindex_header&quot;)
+            break
+    if expected and norm(str(r.url)) != norm(expected):
+        reasons.append(&quot;unexpected_final_url&quot;)
+    return {&quot;source&quot;: source, &quot;final&quot;: str(r.url), &quot;verdict&quot;: &quot;fail&quot; if reasons else &quot;pass&quot;,
+            &quot;reasons&quot;: reasons, &quot;canonical&quot;: canon, &quot;hops&quot;: len(r.history)}
+</code></pre>
+<p>The detail that matters: resolve the canonical against <code>r.url</code> — the <em>final</em> URL — before comparing. <code>&lt;link rel="canonical" href="/pricing"&gt;</code> is valid HTML and points at the right page; a string comparison against the absolute URL flags every relative canonical as a regression. That single bug is behind most homegrown "40% of pages have canonical problems" reports.</p>
+<p>Run 10,000 URLs at concurrency 20 with <code>asyncio</code> and a per-request timeout, and cap the bytes you read: you only need the <code>&lt;head&gt;</code> plus the headers.</p>
+<h2 id="approach-3-node">Approach 3: Node</h2>
+<p>Node's <code>fetch</code> follows redirects, and <code>res.url</code> is the final URL. For the hop-level view you have to drive it yourself:</p>
+<pre><code class="language-js">async function audit(startUrl, ua, maxHops = 10) {
+  let url = startUrl;
+  const chain = [];
+  for (let i = 0; i &lt;= maxHops; i++) {
+    const res = await fetch(url, { redirect: &quot;manual&quot;, headers: { &quot;user-agent&quot;: ua } });
+    chain.push({ url, status: res.status, xRobots: res.headers.get(&quot;x-robots-tag&quot;) });
+    if (res.status &gt;= 300 &amp;&amp; res.status &lt; 400) {
+      const loc = res.headers.get(&quot;location&quot;);
+      if (!loc) return { chain, verdict: &quot;fail&quot;, reason: &quot;redirect_without_location&quot; };
+      url = new URL(loc, url).href;          // Location may be relative
+      await res.body?.cancel();              // free the socket before the next hop
+      continue;
+    }
+    const html = (res.headers.get(&quot;content-type&quot;) || &quot;&quot;).includes(&quot;html&quot;)
+      ? await res.text() : &quot;&quot;;
+    return { chain, finalUrl: url, status: res.status, html };
+  }
+  return { chain, verdict: &quot;fail&quot;, reason: &quot;too_many_redirects&quot; };
+}
+</code></pre>
+<p>Forgetting <code>res.body.cancel()</code> on a 3xx leaks connections until the process runs out; forgetting <code>new URL(loc, url)</code> breaks on the relative <code>Location</code> headers that nginx and IIS emit constantly.</p>
+<h2 id="approach-4-crawlers-and-logs">Approach 4: crawlers and logs</h2>
+<p>Screaming Frog renders JavaScript and lets you extract canonicals with XPath, but the free tier stops at 500 URLs, and being desktop makes it a poor release gate. Cloud crawlers remove the URL cap and charge per crawl. Search Console is authoritative about what Google indexed, but it lags by days and reports the outcome, not the deploy you are testing.</p>
+<p>Server logs record what the crawler actually received:</p>
+<pre><code class="language-bash">awk '$9 ~ /^[345]/ &amp;&amp; tolower($0) ~ /googlebot/ {print $7, $9}' access.log | sort | uniq -c | sort -rn | head
+</code></pre>
+<p>User agents are spoofable, so treat this as a signal rather than proof unless you verify by reverse DNS.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Batch size</th>
+<th>HTML-aware</th>
+<th>JS-rendered</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>curl</td>
+<td>1–20</td>
+<td>no</td>
+<td>no</td>
+<td>spot checks, CI smoke test</td>
+</tr>
+<tr>
+<td>Python/httpx</td>
+<td>1k–50k</td>
+<td>yes</td>
+<td>no</td>
+<td>release gates, custom verdicts</td>
+</tr>
+<tr>
+<td>Node/fetch</td>
+<td>1k–50k</td>
+<td>yes</td>
+<td>no</td>
+<td>existing JS pipelines</td>
+</tr>
+<tr>
+<td>Screaming Frog</td>
+<td>500 free</td>
+<td>yes</td>
+<td>yes</td>
+<td>one-off deep audits</td>
+</tr>
+<tr>
+<td>Server logs</td>
+<td>all</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>what Googlebot really got</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-actually-breaks">What actually breaks</h2>
+<p>In rough order of frequency: canonicals left absolute to the old host; <code>noindex</code> shipped by a reverse-proxy header rule that outlived staging; sitemaps still listing pre-migration URLs; redirects that end on a 200 which renders "page not found"; and chains that stack <code>http → https</code>, <code>www</code>, and a trailing slash into three hops. Only the first and last are visible in a status-code report — which is why the canonical and <code>noindex</code> checks have to be in the same pass.</p>
+<p>Run once more with a Googlebot UA: a CDN rule that varies on UA can serve the crawler a different <code>X-Robots-Tag</code> than it serves you.</p>
+<p>When I needed this as a gate rather than a script, I packaged the redirect, canonical, and <code>noindex</code> checks as a pay-per-result Apify Actor (<code>migration-release-check</code>): one row per URL with a verdict, machine-readable reasons and the full hop chain, at $0.002 per audited URL with blocked or unreachable targets free.</p>
+<hr />
+<h2 id="three-short-answers-devto-reddit-so">Three short answers (dev.to / Reddit / SO)</h2>
+<h3 id="how-do-i-find-broken-links-on-a-large-site-without-screaming-frog">How do I find broken links on a large site without Screaming Frog?</h3>
+<p>Start from the sitemap, not from page one. Fetch <code>/sitemap.xml</code>, expand any <code>&lt;sitemapindex&gt;</code>, URL-decode the <code>&lt;loc&gt;</code> entries (<code>&amp;amp;</code> inside query strings causes most false 404s). Then:</p>
+<pre><code class="language-bash">tr '\n' '\0' &lt; urls.txt | xargs -0 -P 20 -n 1 \
+  curl -sS -o /dev/null --max-redirs 10 --max-time 15 \
+  -w '%{http_code} %{url_effective}\n'
+</code></pre>
+<p>Judge the final response, not the first — a 301 that ends on a 404 is a broken link. Treat 401/403/429/5xx as "unknown" and re-check slowly. Use GET, not HEAD. Sitemaps only contain canonical pages, so cover JS-only links and user content via server logs (<code>awk '$9==404'</code>) and Search Console. Keep a baseline so each run is a diff, not a wall of red.</p>
+<h3 id="how-do-i-monitor-200-domains-for-expiry">How do I monitor 200 domains for expiry?</h3>
+<p>Don't scrape WHOIS on port 43 — per-IP rate limits, no consistent format. Use RDAP:</p>
+<pre><code class="language-bash">curl -sS https://rdap.org/domain/example.com \
+  | jq -r '.events[] | select(.eventAction==&quot;expiration&quot;) | .eventDate'
+</code></pre>
+<p>Parse three things per domain: expiration event, <code>status</code> array, registrar entity. <code>clientHold</code>, <code>redemptionPeriod</code> and <code>pendingDelete</code> mean the domain is already failing — <code>pendingDelete</code> is hours, not weeks. One request/day/domain, concurrency ~5, cache results so a crashed run doesn't re-query; alert only on state change (under 30 days, under 7, new status). Some ccTLDs have no RDAP → WHOIS fallback, mark lower confidence. Also check the TLS <code>notAfter</code> in the same pass.</p>
+<h3 id="how-do-i-turn-rss-feeds-into-json-for-an-ai-agent-pipeline">How do I turn RSS feeds into JSON for an AI agent pipeline?</h3>
+<p>Normalise before the agent sees anything. RSS 2.0, Atom 1.0 and JSON Feed 1.1 disagree on <code>guid</code>/<code>id</code>, <code>pubDate</code>/<code>published</code>, <code>description</code>/<code>summary</code>/<code>content</code>. Map every feed to <code>{id, feed, title, url, published_at, author, tags, text}</code>. Use the feed's <code>guid</code>/<code>id</code> verbatim (survives edits), fall back to a hash of the link — never the title. Persist seen IDs per feed or the agent reprocesses the same items forever. Strip HTML, truncate to 1–2k chars, keep the canonical URL beside the text. Parse dates leniently (<code>feedparser</code> sets <code>bozo</code>), store UTC with null fallback. Send <code>If-None-Match</code>/<code>If-Modified-Since</code> and expect 304. Keep raw XML for a week so you can tell whether the feed changed or your parser did.</p>
+<hr />
+<h2 id="show-hn">Show HN</h2>
+<p><strong>Title:</strong> Show HN: Pay-per-result web audit Actors for redirects, canonicals and links</p>
+<p>Five Apify Actors that each answer one question about a URL: does it redirect cleanly, is its canonical correct, did it pick up a noindex, do its links resolve, when does the domain expire, and what is new in its feed. Pay-per-result, $0.001-0.003 per URL or item; blocked or unreachable targets are free. Runs on my Apify account.</p>
+<hr />
+<h2 id="social-posts-240-chars">Social posts (≤240 chars)</h2>
+<ol>
+<li><code>curl -I</code> is not a redirect audit. Plenty of origins answer HEAD with 405 or a different Location than GET, so a HEAD sweep can pass a chain nobody can follow. Use GET with <code>-o /dev/null</code> and <code>-w '%{http_code} %{num_redirects} %{url_effective}'</code>.</li>
+<li><code>&lt;link rel="canonical" href="/pricing"&gt;</code> is valid. String-compared against the absolute URL, every relative canonical looks like a failure. Resolve it against the final response URL before comparing.</li>
+<li><code>X-Robots-Tag: noindex</code> survives a CDN config copy far more often than a meta tag does, and it never appears in view-source. Read the header on every hop, not just the last response.</li>
+<li>Substring-matching 'none' in a robots directive is the classic false positive: <code>max-image-preview:none</code> is not a noindex. Tokenise on commas, then on colons, and compare exact directives.</li>
+<li>A 301 that ends on HTTP 200 is not a fixed link. If the target page says "not found", you shipped a soft 404 with a clean status code. Assert the final URL equals your mapped URL, not just that it returned 2xx.</li>
+</ol>
+    <div class="cta">
+      <h2>Run the same audit in one call</h2>
+      <p>The migration audit Actor walks a sitemap or URL list, follows every hop, and returns one row per URL with the final status, redirect chain and a machine-readable verdict.</p>
+      <a class="btn" href="https://apify.com/toned_composer_6a3">Open on Apify</a>
+    </div>
+  </div>
+</article>
+<footer>
+  <div class="wrap">© Kinetic Automation · <a href="/kinetic-automation/">All Actors</a> · <a href="https://apify.com/toned_composer_6a3">Apify Store</a></div>
+</footer>
+</body>
+</html>
