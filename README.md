@@ -6,11 +6,11 @@ targets, so it is safe to call from scripts, schedulers and agents.
 
 | Actor | What it solves | Pricing |
 |---|---|---|
-| [Broken Link Checker](https://apify.com/toned_composer_6a3/broken-link-checker) | Finds 404/410 dead links, traces 301/302/307/308 chains, redirect loops and HTTPS downgrades. Accepts a URL list **or a `sitemap.xml`**. | $0.002 per URL |
-| [Site Migration Checker](https://apify.com/toned_composer_6a3/migration-release-check) | Audits canonical tags, `noindex` (meta + `X-Robots-Tag`) and redirect chains after a domain, CMS or hosting migration. | $0.002 per URL |
-| [Site Health Checker](https://apify.com/toned_composer_6a3/site-health-checker) | One verdict per domain from HTTP status, redirects, TLS expiry, DNS records and security headers. | $0.003 per domain |
-| [RSS Feed Reader](https://apify.com/toned_composer_6a3/rss-atom-feed-reader) | Converts RSS 2.0, Atom 1.0 and JSON Feed into clean dataset rows, deduplicated between scheduled runs. | $0.001 per item |
-| [Domain Expiry Monitor](https://apify.com/toned_composer_6a3/domain-expiry-monitor) | Registration, expiration and registry status via RDAP, plus DNS and TLS, so a client domain never lapses unnoticed. | $0.003 per domain |
+| [Broken Link Checker](https://apify.com/toned_composer_6a3/broken-link-checker) ([docs](docs/broken-link-checker.md)) | Finds 404/410 dead links, traces 301/302/307/308 chains, redirect loops and HTTPS downgrades. Accepts a URL list **or a `sitemap.xml`**. | $0.002 per URL |
+| [Site Migration Checker](https://apify.com/toned_composer_6a3/migration-release-check) ([docs](docs/site-migration-checker.md)) | Audits canonical tags, `noindex` (meta + `X-Robots-Tag`) and redirect chains after a domain, CMS or hosting migration. | $0.002 per URL |
+| [Site Health Checker](https://apify.com/toned_composer_6a3/site-health-checker) ([docs](docs/site-health-checker.md)) | One verdict per domain from HTTP status, redirects, TLS expiry, DNS records and security headers. | $0.003 per domain |
+| [RSS Feed Reader](https://apify.com/toned_composer_6a3/rss-atom-feed-reader) ([docs](docs/rss-feed-reader.md)) | Converts RSS 2.0, Atom 1.0 and JSON Feed into clean dataset rows, deduplicated between scheduled runs. | $0.001 per item |
+| [Domain Expiry Monitor](https://apify.com/toned_composer_6a3/domain-expiry-monitor) ([docs](docs/domain-expiry-monitor.md)) | Registration, expiration and registry status via RDAP, plus DNS and TLS, so a client domain never lapses unnoticed. | $0.003 per domain |
 
 Unreachable, unresolvable or blocked targets are **free** — you pay only for results.
 
