@@ -3,6 +3,10 @@
 Apify Actor: `toned_composer_6a3/migration-release-check`
 Store page: https://apify.com/toned_composer_6a3/migration-release-check
 
+
+<video controls playsinline preload="none" width="100%" poster="video/migration-release-check.jpg"><source src="video/migration-release-check.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+*25-second run on real data. No sound needed to follow it.*
+
 Built for the day after a replatform: it answers one question per URL — *will this page keep its
 SEO value on the new site?*
 

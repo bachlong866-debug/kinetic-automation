@@ -3,6 +3,10 @@
 Apify Actor: `toned_composer_6a3/rss-atom-feed-reader`
 Store page: https://apify.com/toned_composer_6a3/rss-atom-feed-reader
 
+
+<video controls playsinline preload="none" width="100%" poster="video/rss-atom-feed-reader.jpg"><source src="video/rss-atom-feed-reader.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+*25-second run on real data. No sound needed to follow it.*
+
 Reads RSS 2.0, Atom 1.0 and JSON Feed 1.1 and writes one dataset row per entry. Remembers what it
 already returned, so a scheduled run only gives you new items.
 

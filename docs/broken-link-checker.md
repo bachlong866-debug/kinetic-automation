@@ -3,6 +3,10 @@
 Apify Actor: `toned_composer_6a3/broken-link-checker`
 Store page: https://apify.com/toned_composer_6a3/broken-link-checker
 
+
+<video controls playsinline preload="none" width="100%" poster="video/broken-link-checker.jpg"><source src="video/broken-link-checker.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+*25-second run on real data. No sound needed to follow it.*
+
 Finds dead links across thousands of URLs and explains *why* each one failed: status code,
 full redirect chain, loops, hop limit and HTTPS downgrades.
 

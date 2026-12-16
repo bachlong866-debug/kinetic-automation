@@ -3,6 +3,10 @@
 Apify Actor: `toned_composer_6a3/site-health-checker`
 Store page: https://apify.com/toned_composer_6a3/site-health-checker
 
+
+<video controls playsinline preload="none" width="100%" poster="video/site-health-checker.jpg"><source src="video/site-health-checker.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+*25-second run on real data. No sound needed to follow it.*
+
 Batch audit of up to 200 domains per run: HTTP status, redirects, TLS certificate, DNS records
 and security headers, condensed into one `healthy` / `warn` / `critical` verdict.
 

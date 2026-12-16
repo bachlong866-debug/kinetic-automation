@@ -3,6 +3,10 @@
 Keeps a watchlist of client domains from quietly lapsing. Registration data comes from RDAP,
 the IETF successor to port-43 WHOIS: HTTP/JSON, no captcha, no scraping.
 
+
+<video controls playsinline preload="none" width="100%" poster="video/domain-expiry-monitor.jpg"><source src="video/domain-expiry-monitor.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+*25-second run on real data. No sound needed to follow it.*
+
 - Actor: <https://apify.com/toned_composer_6a3/domain-expiry-monitor>
 - Price: **$0.003 per domain with a verdict**; `unknown` results are free.
 
